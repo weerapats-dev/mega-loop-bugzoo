@@ -324,9 +324,9 @@ def track_shipment(tracking_id: str) -> str:
     short legacy id raises; and a carrier with no progress feed is formatted anyway, so the
     customer reads ``"None% delivered"``.
     """
-    check_digit = tracking_id[11]
+    check_digit = tracking_id[11] if len(tracking_id) > 11 else ""
     carrier = CARRIER_PREFIXES.get(tracking_id[:2], "unknown carrier")
-    progress = DELIVERY_PROGRESS.get(carrier)
+    progress = DELIVERY_PROGRESS.get(carrier, 0)
     return f"{carrier} shipment {progress}% delivered (check {check_digit})"
 
 
